@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Bhadwo — Exam MCQ Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandBtn" type="button" title="Return to all sections">
+        <span class="brand-logo">🎯</span>
+        <span class="brand-text">
+          <strong>Welcome Bhadwo</strong>
+          <small>570 Verified Exam MCQs</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="stat-pill" id="globalStatsPill" title="Overall progress across all sections">
+          <span>📚</span>
+          <span id="globalStatsText">6 Sections Ready</span>
+        </div>
+        <button class="btn btn-ghost hidden" id="backHomeBtn" type="button">
+          ← All Sections
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <div class="hero-badge">✨ Exam Preparation Studio</div>
+        <h1>Welcome Bhadwo, <span class="gradient-text">Master Your Exams</span></h1>
+        <p class="hero-sub">
+          Practice 570 curated questions across React Native, Next.js, Digital Logic, DBMS &amp; Microservices, and Aptitude &amp; Data Interpretation with instant explanations.
+        </p>
+
+        <div class="mode-switch-wrap">
+          <span class="mode-label">Test Mode:</span>
+          <div class="mode-switch" role="group" aria-label="Test mode">
+            <button type="button" class="mode-btn active" data-mode="practice">
+              ⚡ Instant Feedback
+            </button>
+            <button type="button" class="mode-btn" data-mode="exam">
+              📝 Exam Simulation
+            </button>
+          </div>
+          <p class="mode-hint" id="modeHint">
+            Instant green/red feedback &amp; explanation right after each answer.
+          </p>
+        </div>
+      </div>
+
+      <div class="sections-grid" id="sectionsGrid"></div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="view">
+      <div class="quiz-topbar">
+        <div class="quiz-section-info">
+          <span class="quiz-emoji" id="quizEmoji">📱</span>
+          <div>
+            <h2 id="quizTitle">React Native</h2>
+            <div class="quiz-meta">
+              <span id="quizCounter">Question 1 of 160</span>
+              <span class="dot">•</span>
+              <span id="quizModeBadge" class="badge-mode">⚡ Instant Mode</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-tools">
+          <div class="timer-pill" id="timerPill">⏱️ <span id="timerDisplay">00:00</span></div>
+          <button type="button" class="btn btn-outline btn-sm" id="paletteToggleBtn">
+            🗂️ Questions
+          </button>
+          <button type="button" class="btn btn-submit btn-sm" id="submitTopBtn">
+            Submit Test ✓
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <div class="quiz-main">
+          <article class="question-card" id="questionCard">
+            <div class="q-header">
+              <span class="q-num-badge" id="qNumBadge">Q1</span>
+              <button type="button" class="review-flag-btn" id="reviewFlagBtn">
+                <span class="flag-icon">🚩</span>
+                <span id="reviewFlagText">Mark for Review</span>
+              </button>
+            </div>
+
+            <div class="chart-box hidden" id="chartBox"></div>
+
+            <h3 class="q-text" id="qText"></h3>
+
+            <div class="options-list" id="optionsList"></div>
+
+            <div class="explanation-card hidden" id="explanationCard">
+              <div class="exp-header">
+                <span>💡 Why this answer?</span>
+              </div>
+              <p class="exp-body" id="expBody"></p>
+            </div>
+          </article>
+
+          <div class="quiz-nav-bar">
+            <button type="button" class="btn btn-outline" id="prevBtn">
+              ← Previous
+            </button>
+            <div class="nav-center-actions">
+              <button type="button" class="btn btn-amber-outline" id="reviewNavBtn">
+                🚩 Review
+              </button>
+            </div>
+            <div class="nav-right-actions">
+              <button type="button" class="btn btn-primary" id="nextBtn">
+                Next →
+              </button>
+              <button type="button" class="btn btn-submit" id="submitBottomBtn">
+                Submit Test ✓
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette-backdrop" id="paletteBackdrop"></div>
+        <aside class="palette-panel" id="palettePanel">
+          <div class="palette-header">
+            <h4>Question Navigator</h4>
+            <button type="button" class="palette-close" id="paletteCloseBtn" aria-label="Close navigator">✕</button>
+          </div>
+          <div class="palette-stats">
+            <span class="p-stat"><i class="swatch s-answered"></i> Answered: <b id="statAnswered">0</b></span>
+            <span class="p-stat"><i class="swatch s-review"></i> Review: <b id="statReview">0</b></span>
+            <span class="p-stat"><i class="swatch s-left"></i> Left: <b id="statLeft">0</b></span>
+          </div>
+          <div class="palette-filters" role="tablist">
+            <button type="button" class="p-filter active" data-filter="all">All</button>
+            <button type="button" class="p-filter" data-filter="review">🚩 Review</button>
+            <button type="button" class="p-filter" data-filter="unanswered">Unanswered</button>
+          </div>
+          <div class="palette-grid" id="paletteGrid"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULTS VIEW -->
+    <section id="resultsView" class="view">
+      <div class="results-hero" id="resultsHero">
+        <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+        <div class="results-score-ring">
+          <svg viewBox="0 0 120 120" class="score-svg">
+            <circle cx="60" cy="60" r="52" class="ring-bg" />
+            <circle cx="60" cy="60" r="52" class="ring-fg" id="scoreRingFg" />
+          </svg>
+          <div class="score-center">
+            <span class="score-pct" id="scorePct">0%</span>
+            <small>Score</small>
+          </div>
+        </div>
+        <div class="results-summary">
+          <div class="results-emoji" id="resultsEmoji">🎉</div>
+          <h2 id="resultsTitle">Great Effort!</h2>
+          <p id="resultsSubtitle"></p>
+          <div class="results-metrics">
+            <div class="metric m-correct">
+              <span class="m-val" id="resCorrect">0</span>
+              <span class="m-lbl">✅ Correct</span>
+            </div>
+            <div class="metric m-wrong">
+              <span class="m-val" id="resWrong">0</span>
+              <span class="m-lbl">❌ Wrong</span>
+            </div>
+            <div class="metric m-skip">
+              <span class="m-val" id="resSkipped">0</span>
+              <span class="m-lbl">⚪ Unanswered</span>
+            </div>
+            <div class="metric m-time">
+              <span class="m-val" id="resTime">00:00</span>
+              <span class="m-lbl">⏱️ Time</span>
+            </div>
+          </div>
+          <div class="results-actions">
+            <button type="button" class="btn btn-primary" id="retakeBtn">🔄 Retake Section</button>
+            <button type="button" class="btn btn-outline" id="resultsHomeBtn">📚 All Sections</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <div class="review-header">
+          <h3>Detailed Answer Review &amp; Explanations</h3>
+          <div class="review-filters">
+            <button type="button" class="r-filter active" data-rfilter="all">All</button>
+            <button type="button" class="r-filter" data-rfilter="wrong">❌ Wrong</button>
+            <button type="button" class="r-filter" data-rfilter="correct">✅ Correct</button>
+            <button type="button" class="r-filter" data-rfilter="review">🚩 Marked</button>
+          </div>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/react-native.js"></script>
+  <script src="data/nextjs.js"></script>
+  <script src="data/dld.js"></script>
+  <script src="data/dbms.js"></script>
+  <script src="data/aptitude-a.js"></script>
+  <script src="data/aptitude-b.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
